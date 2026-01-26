@@ -23,9 +23,14 @@ const useMarvelService = () => {
         return res.data.results.map(_transformComics);
     }
 
-    const getComics = async (id) => {
+    const getComic = async (id) => {
         const res = await request(`${_apiBase}comics/${id}?${_apiKey}`);
-        return _transformCharacter(res.data.results[0]);
+        return _transformComics(res.data.results[0]);
+    }
+
+    const getCharacterByName = async (name) => {
+        const res = await request(`${_apiBase}characters?name=${name}&${_apiKey}`);
+        return res.data.results.map(_transformCharacter);
     }
 
     const _transformCharacter = (char) => {
@@ -56,7 +61,7 @@ const useMarvelService = () => {
         }
     }
 
-    return { loading, error, getAllCharacters, clearError, getCharacter, getAllComics, getComics }
+    return { loading, error, getAllCharacters, clearError, getCharacter, getAllComics, getComic, getCharacterByName }
 }
 
 export default useMarvelService;
